@@ -3,6 +3,12 @@
 A modernized, full-stack e-commerce website for EKRAM ORIGINAL.
 
 > **DISCLAIMER:** This project is an **Ekram Original clone** created strictly for **study and educational purposes only**. It is not the official website and is not intended for commercial use.
+> 
+> **Built with Generative AI:**
+> This website is a **Gen-AI Native** project, built entirely using advanced AI models:
+> *   **Research & MVP Prompts:** Powered by **Perplexity AI**.
+> *   **Code Generation, Model Preparation & Architecture:** Engineered by **Antigravity Gemini Pro 3**.
+
 
 ## Tech Stack
 - **Frontend:** Next.js 14 (App Router), React, Tailwind CSS, Framer Motion
