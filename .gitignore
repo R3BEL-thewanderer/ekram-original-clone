@@ -28,6 +28,9 @@ pnpm-debug.log*
 .env.test.local
 .env.production.local
 
+# service account keys
+service-account-key.json
+
 # vercel
 .vercel
 
