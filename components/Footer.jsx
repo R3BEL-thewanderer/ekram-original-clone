@@ -63,6 +63,17 @@ export default function Footer() {
 
                 <div className="border-t border-[#6b8c6d] mt-12 pt-8 text-center text-sm text-gray-300">
                     <p>&copy; {new Date().getFullYear()} EKRAM ORIGINAL. All rights reserved.</p>
+                    <div className="mt-4 text-xs text-gray-400 space-y-1">
+                        <p>
+                            Proudly built with <span className="text-gray-200">Antigravity Gemini Pro 3</span> & <span className="text-gray-200">Comet AI MVP</span>
+                        </p>
+                        <p>
+                            Deployed on <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-gray-200 hover:text-white underline">Vercel</a>
+                        </p>
+                        <p className="pt-2">
+                            View live: <a href="https://ekram-original-clone.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:underline">https://ekram-original-clone.vercel.app/</a>
+                        </p>
+                    </div>
                 </div>
             </div>
         </footer>
