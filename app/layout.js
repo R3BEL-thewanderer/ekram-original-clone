@@ -1,6 +1,7 @@
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import ChatWidget from "@/components/ChatWidget";
+import Providers from "@/components/Providers";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,12 +18,14 @@ export default function RootLayout({ children }) {
     return (
         <html lang="en">
             <body className={`${inter.variable} ${playfair.variable} font-sans bg-[#F8F6F1] text-[#333333]`}>
-                <Navbar />
-                <main className="min-h-screen">
-                    {children}
-                </main>
-                <Footer />
-                <ChatWidget />
+                <Providers>
+                    <Navbar />
+                    <main className="min-h-screen">
+                        {children}
+                    </main>
+                    <Footer />
+                    <ChatWidget />
+                </Providers>
             </body>
         </html>
     );

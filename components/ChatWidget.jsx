@@ -10,6 +10,7 @@ export default function ChatWidget() {
         { id: 1, text: 'Hello! How can I help you regarding EKRAM ORIGINAL today?', sender: 'bot' }
     ]);
     const [inputText, setInputText] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
 
     const toggleChat = () => setIsOpen(!isOpen);
 
@@ -39,9 +40,6 @@ export default function ChatWidget() {
             return true;
         } catch (e) {
             console.error('Rate limit error', e);
-            // In case of error (e.g. storage disabled), allow for now or block. 
-            // Better to allow to not break UX, or block if strict. 
-            // Let's return true but log it.
             return true;
         }
     };
@@ -71,9 +69,10 @@ export default function ChatWidget() {
         const newMessage = { id: Date.now(), text: currentText, sender: 'user' };
         setMessages(prev => [...prev, newMessage]);
         setInputText('');
+        setIsLoading(true);
 
         try {
-            const response = await fetch('https://n8n.r3bel.in/webhook/vertex-chat', {
+            const response = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: currentText }),
@@ -81,19 +80,24 @@ export default function ChatWidget() {
 
             const data = await response.json();
 
-            // Add bot response (PD)
+            // Display the response - API returns user-friendly error messages
+            const responseText = data.answer || data.error || "I apologize, but I encountered an error. Please try again.";
+
             setMessages(prev => [...prev, {
                 id: Date.now() + 1,
-                text: data.answer,
+                text: responseText,
                 sender: 'bot'
             }]);
         } catch (error) {
             console.error('Chat Error:', error);
+            // Network or unexpected errors
             setMessages(prev => [...prev, {
                 id: Date.now() + 1,
-                text: "Sorry, I'm having trouble connecting right now.",
+                text: "I'm having trouble connecting. Please check your connection and try again.",
                 sender: 'bot'
             }]);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -110,7 +114,7 @@ export default function ChatWidget() {
                         {/* Header */}
                         <div className="bg-[#5A7D5C] p-4 flex justify-between items-center text-white">
                             <div>
-                                <h3 className="font-bold font-serif">PD</h3>
+                                <h3 className="font-bold font-serif">EKRAM Assistant</h3>
                                 <p className="text-xs text-gray-200">Online</p>
                             </div>
                             <button onClick={toggleChat} className="hover:text-gray-200">
@@ -135,6 +139,29 @@ export default function ChatWidget() {
                                     </div>
                                 </div>
                             ))}
+
+                            {/* Typing Indicator */}
+                            {isLoading && (
+                                <div className="flex justify-start">
+                                    <div className="bg-white text-gray-800 shadow-sm rounded-lg rounded-tl-none border border-gray-100 p-3 flex gap-1">
+                                        <motion.span
+                                            animate={{ y: [0, -6, 0] }}
+                                            transition={{ duration: 0.6, repeat: Infinity }}
+                                            className="w-2 h-2 rounded-full bg-gradient-to-r from-[#667eea] to-[#764ba2]"
+                                        />
+                                        <motion.span
+                                            animate={{ y: [0, -6, 0] }}
+                                            transition={{ duration: 0.6, repeat: Infinity, delay: 0.1 }}
+                                            className="w-2 h-2 rounded-full bg-gradient-to-r from-[#667eea] to-[#764ba2]"
+                                        />
+                                        <motion.span
+                                            animate={{ y: [0, -6, 0] }}
+                                            transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
+                                            className="w-2 h-2 rounded-full bg-gradient-to-r from-[#667eea] to-[#764ba2]"
+                                        />
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         {/* Input */}
@@ -145,11 +172,13 @@ export default function ChatWidget() {
                                     value={inputText}
                                     onChange={(e) => setInputText(e.target.value)}
                                     placeholder="Type a message..."
-                                    className="flex-1 p-2 border border-gray-200 rounded-md focus:outline-none focus:border-[#5A7D5C] text-sm"
+                                    disabled={isLoading}
+                                    className="flex-1 p-2 border border-gray-200 rounded-md focus:outline-none focus:border-[#5A7D5C] text-sm disabled:bg-gray-50"
                                 />
                                 <button
                                     type="submit"
-                                    className="bg-[#5A7D5C] text-white p-2 rounded-md hover:bg-[#4a6b4c] transition-colors"
+                                    disabled={isLoading}
+                                    className="p-2 bg-[#5A7D5C] text-white rounded-md hover:bg-[#4a6d4c] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                 >
                                     <FiSend size={18} />
                                 </button>
@@ -159,12 +188,18 @@ export default function ChatWidget() {
                 )}
             </AnimatePresence>
 
-            <button
-                onClick={toggleChat}
-                className="w-14 h-14 bg-[#333333] rounded-full flex items-center justify-center text-white shadow-lg hover:bg-black transition-transform hover:scale-105"
-            >
-                {isOpen ? <FiX size={24} /> : <FiMessageSquare size={24} />}
-            </button>
+            {/* Chat toggle button */}
+            {!isOpen && (
+                <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={toggleChat}
+                    className="bg-[#5A7D5C] text-white p-4 rounded-full shadow-lg hover:bg-[#4a6d4c] transition-colors"
+                    title="Chat with us"
+                >
+                    <FiMessageSquare size={24} />
+                </motion.button>
+            )}
         </div>
     );
 }
