@@ -2,6 +2,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import ChatWidget from "@/components/ChatWidget";
 import Providers from "@/components/Providers";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
                     <Footer />
                     <ChatWidget />
                 </Providers>
+                <SpeedInsights />
             </body>
         </html>
     );
